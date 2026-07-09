@@ -1832,9 +1832,7 @@ class TrainingArguments:
             if use_deepspeed:
                 del os.environ["ACCELERATE_USE_DEEPSPEED"]
         if self.adam_epsilon <= 0:
-            raise ValueError(
-                f"`adam_epsilon` must be greater than 0, got {self.adam_epsilon}."
-            )
+            raise ValueError(f"`adam_epsilon` must be greater than 0, got {self.adam_epsilon}.")
 
         if not is_sagemaker_mp_enabled():
             device = self.distributed_state.device
