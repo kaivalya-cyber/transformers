@@ -1832,9 +1832,7 @@ class TrainingArguments:
             if use_deepspeed:
                 del os.environ["ACCELERATE_USE_DEEPSPEED"]
         if self.weight_decay < 0:
-            raise ValueError(
-                f"`weight_decay` must be non-negative, got {self.weight_decay}."
-            )
+            raise ValueError(f"`weight_decay` must be non-negative, got {self.weight_decay}.")
 
         if not is_sagemaker_mp_enabled():
             device = self.distributed_state.device
